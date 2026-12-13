@@ -1,0 +1,73 @@
+/* École : bleu et doré. Moi : vert, rouge et or (frise). */
+:root{--or:#c9a85c;--foret:#123a28;--brique:#8e2b22;}
+body{background:var(--paper);padding:0;overflow-x:clip;}
+header{position:sticky;top:0;z-index:400;height:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px max(20px,calc((100vw - 1080px)/2));background:var(--navy-d);border-bottom:2px solid var(--gold);}
+.perso header{background:var(--foret);border-color:var(--or);}
+header .logo{text-decoration:none;color:var(--gold);} .perso header .logo{color:var(--or);}
+header nav{display:flex;flex-wrap:wrap;gap:6px;}
+header nav a{display:inline-block;color:#fff;text-decoration:none;padding:6px 12px;border-radius:99px;font-size:.85rem;}
+header nav a:hover{background:rgba(255,255,255,.14);}
+header nav a.on{background:var(--gold);color:var(--navy-d);} .perso header nav a.on{background:var(--brique);color:#fff;}
+header nav a.btn-nav{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);}
+
+/* ── Frise ── */
+.grande-frise{height:130px;background:var(--foret) url(images/frise.png) center/auto 118px repeat-x;}
+.filet{height:34px;background:var(--brique) url(images/filet.png) center/auto 11px repeat-x;}
+
+/* ── Accueil ── */
+.accueil{min-height:calc(100vh - 62px);display:flex;flex-direction:column;}
+.intro{display:flex;gap:28px;align-items:center;justify-content:center;padding:36px 24px;}
+.intro img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--or);}
+.intro h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;} .intro h1 em{color:var(--gold);}
+.intro p{color:var(--ink-m);max-width:430px;margin-top:8px;}
+.portes{flex:1;display:flex;min-height:440px;}
+.porte{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:60px 24px;color:#fff;text-decoration:none;overflow:hidden;transition:flex .5s ease;}
+.porte:hover,.porte:focus-visible{flex:1.35;}
+.porte.pro{background:linear-gradient(150deg,var(--navy-d),var(--navy-l));}
+.porte.moi{background:linear-gradient(150deg,var(--foret) 45%,var(--brique));}
+.porte h2{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:400;}
+.porte small,.tete small{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l);}
+.porte span{border:1px solid var(--or);border-radius:99px;padding:9px 22px;margin-top:8px;transition:background .3s,color .3s;}
+.porte:hover span{background:var(--or);color:var(--navy-d);}
+.porte .frise{position:absolute;left:0;right:0;top:0;height:70px;background:url(images/frise.png) center/auto 70px repeat-x;}
+.porte .frise.bas{top:auto;bottom:0;}
+
+/* ── En-têtes de page ── */
+.tete{text-align:center;color:#fff;padding:56px 24px;background:linear-gradient(150deg,var(--navy-d),var(--navy-l));}
+.perso .tete{background:linear-gradient(150deg,var(--foret) 45%,var(--brique));}
+.tete h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7vw,4rem);line-height:1.1;margin:8px 0;}
+.tete img{display:block;margin:0 auto 18px;width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--or);}
+
+.section{min-height:0;padding:64px 0;} .section-inner{padding:0 24px;}
+.chiffres strong{font-size:3rem;}
+a.mac-card{text-decoration:none;color:inherit;}
+.card-img{width:100%;height:190px;object-fit:cover;display:block;}
+.perso .mac-card:hover{border-color:var(--or);box-shadow:0 16px 40px rgba(201,168,92,.35);}
+footer#contact{background:var(--navy-d);} .perso footer#contact{background:var(--foret);border-top:3px solid var(--or);}
+footer#contact .footer-name,footer#contact .footer-sub,footer#contact .footer-links a{color:#fff;}
+
+/* ── Pages détaillées ── */
+.detail{max-width:820px;margin:0 auto;padding:40px 24px 64px;display:block;background:none;}
+.retour{display:inline-block;margin-bottom:24px;color:var(--s-a);font-weight:600;text-decoration:none;}
+.bloc{background:#fff;border:1px solid var(--border);border-top:4px solid var(--s-str2);border-radius:var(--r);padding:28px;margin-bottom:20px;line-height:1.7;}
+.bloc h2{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin-bottom:12px;color:var(--s-a);}
+.bloc p{margin-bottom:12px;} .bloc ul{padding-left:20px;} .bloc li{margin-bottom:8px;}
+.bloc .modal-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.bloc .modal-pills span{font-family:var(--mono);font-size:.72rem;padding:4px 9px;border-radius:5px;background:var(--s-pb);border:1px solid var(--s-pbr);}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:24px;}
+.galerie img{width:100%;height:200px;object-fit:cover;border-radius:var(--r);border:3px solid var(--or);}
+
+/* ── Transitions ── */
+#voile{position:fixed;inset:0;z-index:900;pointer-events:none;clip-path:circle(0 at var(--x,50%) var(--y,50%));background:var(--navy);transition:clip-path .55s ease;}
+#voile.on{clip-path:circle(150% at var(--x,50%) var(--y,50%));}
+main{animation:entree .6s ease backwards;}
+.js .fx{opacity:0;} .js .fx.in{animation:monte .7s ease both;}
+@keyframes entree{from{opacity:0}} @keyframes monte{from{opacity:0;transform:translateY(28px)}}
+@media(max-width:700px){
+  .portes{flex-direction:column;} .porte{min-height:330px;padding:90px 20px;}
+  .intro{flex-direction:column;text-align:center;gap:16px;}
+  .grande-frise{height:90px;background-size:auto 80px;}
+  .bloc{padding:20px;} .stage-card-body{grid-template-columns:1fr !important;padding:24px 20px !important;}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;} .js .fx{opacity:1;}}
+.section-inner{width:100%;max-width:1080px;margin:0 auto;}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon stage · Mohammed Boukhriss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="">
+<div id="voile" aria-hidden="true"></div>
+<header><a class="logo" href="index.html">Mohammed Boukhriss.</a><nav><a href="index.html">Accueil</a><a href="parcours.html" class=on aria-current=page>Parcours pro</a><a href="moi.html">Mon univers</a><a href="#contact" class="btn-nav">Contact</a></nav></header>
+<main>
+<div class="tete"><small>UFCV · Avril – Juin 2026</small><h1>Mon stage</h1><p>Chargé de projets en analyse et automatisation des données.</p></div><section class="section detail" id="stage"><a class="retour" href="parcours.html">← Parcours pro</a><article class="bloc"><h2>Contexte et structure</h2><p><strong>Chargé de projets en analyse et automatisation des données</strong> chez <strong>UFCV</strong> (Union Française des Centres de Vacances), Pantin (93), 44 jours, du 13 avril au 18 juin 2026.</p>
+        <p>L'UFCV est une association nationale de jeunesse et d'éducation populaire à but non lucratif, reconnue d'utilité publique. En 2025 : 1 621 salariés, 6 500 bénévoles, 120 000 personnes accompagnées, 12 délégations régionales.</p>
+        <p>J'ai intégré le pôle <strong>DAMAC</strong> (Direction des Activités, Marketing et Communication), en binôme avec un autre stagiaire. L'association ne disposait pas de pôle data dédié, ce qui m'a donné une réelle autonomie sur l'ensemble des missions.</p>
+        <p><strong>Problématique guidant le stage :</strong> comment exploiter au mieux les données de l'association, en les rendant accessibles et compréhensibles pour tous, tout en automatisant un maximum de tâches répétitives ?</p>
+        <div class="modal-pills"><span>Excel</span><span>Power Query</span><span>VBA</span><span>Python</span><span>Streamlit</span><span>Jedox</span></div></article><article class="bloc"><h2>Tableaux de bord fréquentation</h2><p>Conception sous Excel de tableaux de bord de suivi de la fréquentation et de la facturation des activités territoriales, destinés à servir de maquette avant intégration dans <strong>Jedox</strong>.</p>
+        <ul>
+          <li><strong>Préparation des données :</strong> nettoyage et structuration avec Power Query (suppression des colonnes inutiles, conversion des champs, création de colonnes calculées, gestion des valeurs manquantes avec la mention 'non renseigné').</li>
+          <li><strong>12 KPI construits :</strong> jours de présence, absences justifiées et non justifiées, taux de présence par réservation et par inscription, âge moyen, quotient familial moyen.</li>
+          <li><strong>8 graphiques :</strong> répartitions par genre, catégorie d'âge, handicap, mode de règlement, lieu de résidence, top 5 des activités, avec 5 filtres interactifs.</li>
+          <li><strong>Macro VBA développée :</strong> détection automatique des individus avec un taux de présence ou d'absence supérieur à 100 % (cas de surprésence identifiés lors du nettoyage).</li>
+          <li><strong>Feuille descriptive :</strong> documentation de chaque indicateur, méthode de calcul, choix méthodologiques et limites observées.</li>
+        </ul>
+        <div class="modal-pills"><span>Excel</span><span>Power Query</span><span>VBA</span><span>TCD</span><span>KPI</span></div></article><article class="bloc"><h2>Indicateurs de performance budgétaire</h2><p>Analyse d'une base de données contenant le budget et le réalisé de l'association entre 2022 et 2026, pour produire des indicateurs de gestion destinés à être intégrés dans Jedox.</p>
+        <ul>
+          <li><strong>Consolidation :</strong> structuration des données via RECHERCHEX, fusion des bases budget et réalisé de structures différentes, allègement du fichier Excel.</li>
+          <li><strong>Analyse des tendances :</strong> évolution des charges, produits et marges sur la période 2022 à 2026, comparaison budget versus réalisé pour identifier les écarts significatifs.</li>
+          <li><strong>Analyse par activité :</strong> ratio charges sur produits, taux de maîtrise des charges, indicateurs relatifs permettant des comparaisons à la même échelle indépendamment de la taille des structures.</li>
+          <li><strong>KPI de note globale :</strong> indicateur synthétique combinant plusieurs KPI selon une pondération paramétrable, particulièrement apprécié par Mme Verraest pour sa lisibilité et sa flexibilité.</li>
+          <li><strong>Analyse complémentaire :</strong> part des trois charges principales dans le total des charges par région, pour évaluer la maîtrise des coûts à l'échelle territoriale.</li>
+        </ul>
+        <div class="modal-pills"><span>Excel</span><span>RECHERCHEX</span><span>KPI</span><span>Jedox</span></div></article><article class="bloc"><h2>Documentation technique</h2><p>Documentation détaillée des fichiers Excel automatisés par un précédent stagiaire, utilisés par les équipes du service VIF (Veille, Innovation et Financement), afin de permettre leur compréhension et leur maintenance en autonomie.</p>
+        <ul>
+          <li>Prise de connaissance approfondie des fichiers (raccourci, centralisé, VAO, VEJ) en s'appuyant sur le rapport du stagiaire précédent et les explications de M. Gaffet.</li>
+          <li>Structuration de la documentation : page de garde, contexte, parties détaillées, glossaire et annexes.</li>
+          <li>Description de chaque feuille, formule clé, tableau croisé dynamique et automatisation mise en place, avec des explications accessibles à un utilisateur non développeur.</li>
+          <li>Retour positif de M. Gaffet sur la clarté et l'exhaustivité du travail rendu.</li>
+        </ul>
+        <div class="modal-pills"><span>Excel</span><span>VBA</span><span>Documentation technique</span></div></article><article class="bloc"><h2>Interface Streamlit et bilan</h2><p>Analyse des variables d'une base de données commerciale liée aux séjours, et développement d'une interface interactive avec <strong>Streamlit (Python)</strong> pour rendre les analyses accessibles aux équipes sans compétences en programmation.</p>
+        <ul>
+          <li><strong>Enrichissement de la base :</strong> création de nouvelles variables dérivées, intégration de méthodes statistiques avancées (corrélation de Pearson, R², V de Cramér).</li>
+          <li><strong>Interface Streamlit en 5 pages :</strong> explorer une variable, croiser deux variables, profil client, analyse des prix, qualité des données.</li>
+          <li><strong>Détection automatique du type de variables</strong> pour appliquer le test statistique approprié, avec des explications en français compréhensibles par des non-statisticiens.</li>
+          <li><strong>Documentation complète :</strong> guide d'installation Python, utilisation de VS Code, lancement de l'application et résolution des problèmes fréquents.</li>
+        </ul>
+        <p style="margin-top:16px"><strong>Ce que je retiens :</strong> ce stage confirme mon intérêt pour les métiers de la donnée au service des organisations, et tout particulièrement pour la question de l'accessibilité des outils d'analyse à des publics non techniques. Travailler en autonomie complète, sans pôle data dédié, m'a appris à prendre des initiatives et à documenter rigoureusement mon travail pour que les outils perdurent après mon départ.</p>
+        <div class="modal-pills"><span>Python</span><span>Streamlit</span><span>Pandas</span><span>Scipy</span><span>Numpy</span></div></article></section>
+</main>
+<footer id="contact">
+<div class="footer-inner">
+<div>
+<p class="footer-name">Mohammed Boukhriss.</p>
+<p class="footer-sub">BUT Science des données · Sorbonne Paris Nord · 2026</p>
+</div>
+<div class="footer-links">
+<a href="https://github.com/MohData2" target="_blank">GitHub</a>
+<a href="https://www.linkedin.com/in/mohammed-boukhriss-data" target="_blank">LinkedIn</a>
+<a href="mailto:mboukhrisspro@gmail.com">Contact</a>
+</div>
+</div>
+</footer>
+
+
+<script src="site.js"></script>
+</body>
+</html>
