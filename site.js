@@ -14,14 +14,14 @@
     document.querySelectorAll(".section-head,.mac-card,.skill-block,.bloc").forEach(el => { el.classList.add("fx"); io.observe(el); });
   } else document.documentElement.classList.remove("js");
 
-  /* la couleur de la destination recouvre l'écran avant de changer de page */
+  /* la couleur de la page suivante recouvre l'écran avant de changer de page */
   const voile = document.getElementById("voile");
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href$=".html"]');
     if (!a || calm || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
     e.preventDefault();
     const href = a.getAttribute("href");
-    voile.style.background = /moi|bust/.test(href) ? "#123a28" : "#1a2240";
+    voile.style.background = /parcours|stage|insee/.test(href) ? "#1a2240" : "#f4ead2";
     voile.style.setProperty("--x", (e.clientX || innerWidth / 2) + "px");
     voile.style.setProperty("--y", (e.clientY || innerHeight / 2) + "px");
     voile.classList.add("on");

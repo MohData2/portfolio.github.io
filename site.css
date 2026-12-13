@@ -1,40 +1,37 @@
-/* École : bleu et doré. Moi : vert, rouge et or (frise). */
-:root{--or:#c9a85c;--foret:#123a28;--brique:#8e2b22;}
+/* École : bleu et doré. Moi : doré sur blanc, vert et rouge en petits détails. */
+:root{--or:#c9a85c;--or-texte:#8a6a24;}
 body{background:var(--paper);padding:0;overflow-x:clip;}
 header{position:sticky;top:0;z-index:400;height:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px max(20px,calc((100vw - 1080px)/2));background:var(--navy-d);border-bottom:2px solid var(--gold);}
-.perso header{background:var(--foret);border-color:var(--or);}
 header .logo{text-decoration:none;color:var(--gold);} .perso header .logo{color:var(--or);}
 header nav{display:flex;flex-wrap:wrap;gap:6px;}
 header nav a{display:inline-block;color:#fff;text-decoration:none;padding:6px 12px;border-radius:99px;font-size:.85rem;}
 header nav a:hover{background:rgba(255,255,255,.14);}
-header nav a.on{background:var(--gold);color:var(--navy-d);} .perso header nav a.on{background:var(--brique);color:#fff;}
+header nav a.on{background:var(--gold);color:var(--navy-d);}
 header nav a.btn-nav{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);}
 
-/* ── Frise ── */
-.grande-frise{height:130px;background:var(--foret) url(images/frise.png) center/auto 118px repeat-x;}
-.filet{height:34px;background:var(--brique) url(images/filet.png) center/auto 11px repeat-x;}
+/* ── Frise : ses couleurs d'origine, doré sur blanc ── */
+.grande-frise{height:110px;background:#fff url(images/frise.png) center/auto 100px repeat-x;}
+.filet{height:34px;background:#fff url(images/filet.png) center/auto 11px repeat-x;}
 
 /* ── Accueil ── */
-.accueil{min-height:calc(100vh - 62px);display:flex;flex-direction:column;}
-.intro{display:flex;gap:28px;align-items:center;justify-content:center;padding:36px 24px;}
-.intro img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--or);}
-.intro h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;} .intro h1 em{color:var(--gold);}
-.intro p{color:var(--ink-m);max-width:430px;margin-top:8px;}
-.portes{flex:1;display:flex;min-height:440px;}
-.porte{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:60px 24px;color:#fff;text-decoration:none;overflow:hidden;transition:flex .5s ease;}
-.porte:hover,.porte:focus-visible{flex:1.35;}
-.porte.pro{background:linear-gradient(150deg,var(--navy-d),var(--navy-l));}
-.porte.moi{background:linear-gradient(150deg,var(--foret) 45%,var(--brique));}
-.porte h2{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:400;}
-.porte small,.tete small{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l);}
-.porte span{border:1px solid var(--or);border-radius:99px;padding:9px 22px;margin-top:8px;transition:background .3s,color .3s;}
-.porte:hover span{background:var(--or);color:var(--navy-d);}
-.porte .frise{position:absolute;left:0;right:0;top:0;height:70px;background:url(images/frise.png) center/auto 70px repeat-x;}
-.porte .frise.bas{top:auto;bottom:0;}
+.accueil{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;max-width:1080px;margin:0 auto;padding:56px 24px 72px;}
+.accueil small{font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--or-texte);}
+.accueil h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.08;margin:12px 0 18px;}
+.accueil h1 em{color:var(--or-texte);}
+.accueil p{color:var(--ink-m);line-height:1.7;max-width:470px;}
+.chemins{margin-top:34px;border-top:1px solid var(--or);}
+.chemins a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 4px;border-bottom:1px solid var(--or);text-decoration:none;color:var(--ink);transition:padding .25s,background .25s;}
+.chemins a:hover{padding-left:16px;background:#fbf6ea;}
+.chemins b{font-family:var(--serif);font-weight:400;font-size:1.6rem;}
+.chemins b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:12px;vertical-align:middle;transform:rotate(45deg);background:linear-gradient(90deg,var(--green) 50%,var(--red) 50%);}
+.chemins a.pro b::before{background:var(--navy);}
+.chemins span{grid-column:1;font-size:.88rem;color:var(--ink-m);}
+.chemins a::after{content:"→";grid-column:2;grid-row:1/3;align-self:center;color:var(--or-texte);font-size:1.3rem;}
+.arche{justify-self:center;width:min(330px,100%);padding:10px;border:2px solid var(--or);border-radius:999px 999px 14px 14px;}
+.arche img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:999px 999px 8px 8px;}
 
 /* ── En-têtes de page ── */
 .tete{text-align:center;color:#fff;padding:56px 24px;background:linear-gradient(150deg,var(--navy-d),var(--navy-l));}
-.perso .tete{background:linear-gradient(150deg,var(--foret) 45%,var(--brique));}
 .tete h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7vw,4rem);line-height:1.1;margin:8px 0;}
 .tete img{display:block;margin:0 auto 18px;width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--or);}
 
@@ -43,7 +40,7 @@ header nav a.btn-nav{background:transparent;color:#fff;border:1px solid rgba(255
 a.mac-card{text-decoration:none;color:inherit;}
 .card-img{width:100%;height:190px;object-fit:cover;display:block;}
 .perso .mac-card:hover{border-color:var(--or);box-shadow:0 16px 40px rgba(201,168,92,.35);}
-footer#contact{background:var(--navy-d);} .perso footer#contact{background:var(--foret);border-top:3px solid var(--or);}
+footer#contact{background:var(--navy-d);}
 footer#contact .footer-name,footer#contact .footer-sub,footer#contact .footer-links a{color:#fff;}
 
 /* ── Pages détaillées ── */
@@ -64,10 +61,49 @@ main{animation:entree .6s ease backwards;}
 .js .fx{opacity:0;} .js .fx.in{animation:monte .7s ease both;}
 @keyframes entree{from{opacity:0}} @keyframes monte{from{opacity:0;transform:translateY(28px)}}
 @media(max-width:700px){
-  .portes{flex-direction:column;} .porte{min-height:330px;padding:90px 20px;}
-  .intro{flex-direction:column;text-align:center;gap:16px;}
-  .grande-frise{height:90px;background-size:auto 80px;}
   .bloc{padding:20px;} .stage-card-body{grid-template-columns:1fr !important;padding:24px 20px !important;}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;} .js .fx{opacity:1;}}
 .section-inner{width:100%;max-width:1080px;margin:0 auto;}
+
+/* ══ Partie perso : doré sur blanc ══ */
+body.perso{background:#fff;}
+.perso header{background:#fff;border-bottom:2px solid var(--or);}
+.perso header .logo{color:var(--or-texte);}
+.perso header nav a{color:var(--ink);}
+.perso header nav a:hover{background:#fbf6ea;}
+.perso header nav a.on{background:var(--or);color:#1a1a2e;box-shadow:inset 0 -3px 0 var(--red);}
+.perso header nav a.btn-nav{border:1px solid var(--or);color:var(--ink);}
+.perso .tete{background:#fff;color:var(--ink);padding-top:40px;}
+.perso .tete small{color:var(--or-texte);}
+.perso .tete h1::after{content:"";display:block;width:70px;height:4px;margin:14px auto 0;background:linear-gradient(90deg,var(--green) 50%,var(--red) 50%);}
+.perso #presentation,.perso #projets,.perso #bilan{--s-bg:#fff;--s-card:#fff;--s-a:var(--or-texte);--s-pb:#fbf6ea;--s-pbr:#e6d6ae;--s-str1:var(--or);--s-str2:var(--or);background:#fff;}
+.perso .mac-card{border-color:#e6d6ae;background:#fff;}
+.perso .card-accent-strip{background:linear-gradient(90deg,var(--or) 84%,var(--green) 84% 92%,var(--red) 92%);}
+.perso .bloc{border-color:#e6d6ae;border-top:4px solid var(--or);}
+.perso .section-head h2::after{content:"";display:block;width:70px;height:3px;margin-top:12px;background:linear-gradient(90deg,var(--or) 70%,var(--green) 70% 85%,var(--red) 85%);}
+.perso footer#contact{background:#fff;border-top:2px solid var(--or);}
+.perso footer#contact .footer-name{color:var(--or-texte);}
+.perso footer#contact .footer-sub,.perso footer#contact .footer-links a{color:var(--ink);}
+@media(max-width:700px){
+  .accueil{grid-template-columns:1fr;gap:32px;padding:32px 22px 48px;}
+  .arche{order:-1;width:210px;}
+  .grande-frise{height:78px;background-size:auto 68px;}
+}
+.perso .mac-card,.perso .mac-card .card-body,.perso .mac-card .card-bar{background-image:none !important;}
+.perso .mac-card .card-accent-strip{background:linear-gradient(90deg,var(--or) 84%,var(--green) 84% 92%,var(--red) 92%) !important;}
+.perso .section{background-image:none !important;}
+/* fiches perso : doré sur blanc */
+.perso .modal-win,.perso .modal-body{background:#fff;}
+.perso .modal-titlebar{background:#fff;border-bottom:2px solid var(--or);}
+.perso .modal-title{color:var(--or-texte);}
+.perso .modal-maroc-geo{height:28px;background:#fff url(images/filet.png) center/auto 11px repeat-x;}
+.perso .modal-maroc-geo::after{display:none;}
+.perso .modal-maroc-bg{background:#fff;box-shadow:none;border-bottom:1px solid #e6d6ae;}
+.perso .modal-inner.ruled-maroc{background:#fff;border-left:4px solid var(--or);}
+.perso .modal-inner.ruled-maroc li::before{color:var(--red);}
+.perso .modal-maroc-bg{display:none;}
+.perso .modal-nav{background:#fff;border-top:2px solid var(--or);}
+.perso .modal-nav-info{color:var(--or-texte);}
+.perso .modal-nav-btn{background:#fff;border:1px solid var(--or);color:var(--or-texte);}
+.perso .page-dot{background:#e6d6ae;} .perso .page-dot.active{background:var(--red);}
