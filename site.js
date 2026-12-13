@@ -18,14 +18,26 @@
   const voile = document.getElementById("voile");
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href$=".html"]');
-    if (!a || calm || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+    if (!a || a.matches('.porte,.appel') || calm || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
     e.preventDefault();
     const href = a.getAttribute("href");
-    voile.style.background = /parcours|stage|insee/.test(href) ? "#1a2240" : "#f4ead2";
+    voile.style.background = /index|stage|insee/.test(href) ? "#1a2240" : "#f4ead2";
     voile.style.setProperty("--x", (e.clientX || innerWidth / 2) + "px");
     voile.style.setProperty("--y", (e.clientY || innerHeight / 2) + "px");
     voile.classList.add("on");
     setTimeout(() => location.href = href, 500);
   });
+  /* la porte s'ouvre avant d'entrer dans « Mon univers » */
+  const porte = document.querySelector(".porte");
+  if (porte) {
+    document.querySelectorAll(".porte,.appel").forEach(a => a.addEventListener("click", e => {
+      if (calm || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      porte.classList.add("ouverte");
+      setTimeout(() => location.href = "moi.html", 1500);
+    }));
+    addEventListener("pageshow", () => porte.classList.remove("ouverte"));
+  }
+
   addEventListener("pageshow", () => voile.classList.remove("on"));
 })();

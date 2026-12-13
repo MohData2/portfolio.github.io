@@ -138,3 +138,32 @@ body.perso:not(.home) .mac-card,body.perso:not(.home) .bloc{background-color:#ff
 body.perso:not(.home) .mac-card .card-bar,body.perso:not(.home) .mac-card .card-body{background-color:#fffaee;}
 .perso .filet{background-color:#2a1b12;}
 .perso .modal-win,.perso .modal-body,.perso .modal-titlebar,.perso .modal-nav,.perso .modal-inner.ruled-maroc{background-color:#fffaee;}
+
+/* ══ Accueil : la porte, puis le parcours ══ */
+body.home{background:var(--paper);}
+.seuil{min-height:calc(100vh - 62px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6vw;padding:56px 24px 72px;color:#fbf5e6;background:radial-gradient(700px 500px at 75% 45%,#3a4a78,transparent 70%),linear-gradient(160deg,#141b33,#232e52);}
+.seuil .pro{max-width:440px;}
+.seuil .pro img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--or);margin-bottom:18px;}
+.seuil h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5vw,4rem);line-height:1.05;} .seuil h1 em{color:#e8c97a;}
+.seuil p{color:#d5d8ea;line-height:1.7;margin:14px 0 24px;}
+.bouton{display:inline-block;background:var(--or);color:#141b33;font-weight:600;padding:13px 26px;border-radius:99px;text-decoration:none;text-align:center;}
+.entree{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.porte{display:block;position:relative;width:min(340px,82vw);aspect-ratio:400/560;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5));}
+.porte span{display:block;}
+.porte .dedans{position:absolute;inset:0;clip-path:url(#arc);}
+.porte .fond{position:absolute;inset:0;background:#f1e3c4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23a67c2e' stroke-width='1.1' opacity='.28'%3E%3Cpath d='M22 22h28v28H22z'/%3E%3Cpath d='M36 16.2 55.8 36 36 55.8 16.2 36z'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Cpath d='M36 0v16M36 56v16M0 36h16M56 36h16'/%3E%3Cpath d='M0 9 9 0M63 0l9 9M72 63l-9 9M9 72 0 63'/%3E%3C/g%3E%3C/svg%3E");;display:flex;flex-direction:column;justify-content:center;text-align:center;color:#5a3d12;font:2rem var(--serif);}
+.porte .scene{position:absolute;inset:0;perspective:1100px;}
+.battant{position:absolute;top:0;bottom:0;width:50%;background:#2a1b12 url(images/IMG_6773.jpeg) no-repeat;background-size:200% 100%;transition:transform 1.3s cubic-bezier(.6,0,.3,1);backface-visibility:hidden;}
+.battant.g{left:0;background-position:0 top;transform-origin:left;border-right:2px solid var(--or);}
+.battant.d{right:0;background-position:100% top;transform-origin:right;border-left:2px solid var(--or);}
+.battant::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(30,16,8,.92));}
+.battant::after{content:"";position:absolute;top:64%;width:16px;height:16px;border-radius:50%;border:3px solid #e8c97a;background:#2a1b12;}
+.battant.g::after{right:10px;} .battant.d::after{left:10px;}
+.porte.ouverte .g{transform:rotateY(-105deg);} .porte.ouverte .d{transform:rotateY(105deg);}
+.porte .cadre{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--or);stroke-width:9;pointer-events:none;}
+.porte .texte{position:absolute;left:8px;right:8px;bottom:7%;color:#fbf5e6;text-align:center;transition:opacity .4s;}
+.porte .texte b{display:block;font:400 clamp(1.3rem,5vw,1.7rem) var(--serif);} .porte .texte span{font-size:.85rem;color:#e8c97a;}
+.porte.ouverte .texte{opacity:0;}
+.appel{animation:pulse 1.8s infinite;max-width:82vw;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,201,122,.7)}100%{box-shadow:0 0 0 18px rgba(232,201,122,0)}}
+#parcours{scroll-margin-top:62px;background:var(--paper);}
