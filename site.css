@@ -125,3 +125,16 @@ body.home{background:radial-gradient(900px 600px at 78% 30%,#3a4a78 0%,transpare
 .home .chemins a::after{color:#e8c97a;}
 .home .chemins a.pro b::before{background:#8ea2e0;}
 .home .arche{box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 60px rgba(201,168,92,.22);}
+/* ══ Frise : dorée sur brun profond (sur l'accueil aussi) ══ */
+.grande-frise,.home .grande-frise{background-color:#2a1b12;border-top:2px solid var(--or);border-bottom:2px solid var(--or);}
+
+/* ══ Mon univers : fond sable à étoiles dorées ══ */
+body.perso:not(.home){background:#f1e3c4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23a67c2e' stroke-width='1.1' opacity='.28'%3E%3Cpath d='M22 22h28v28H22z'/%3E%3Cpath d='M36 16.2 55.8 36 36 55.8 16.2 36z'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Cpath d='M36 0v16M36 56v16M0 36h16M56 36h16'/%3E%3Cpath d='M0 9 9 0M63 0l9 9M72 63l-9 9M9 72 0 63'/%3E%3C/g%3E%3C/svg%3E");}
+body.perso:not(.home) .tete,
+body.perso:not(.home) #presentation,body.perso:not(.home) #projets,body.perso:not(.home) #bilan{background-color:transparent;}
+body.perso:not(.home) .tete h1,body.perso:not(.home) .section-head{text-shadow:0 0 12px #f1e3c4,0 0 4px #f1e3c4;}
+body.perso:not(.home) header,body.perso:not(.home) footer#contact{background:#fbf3df;}
+body.perso:not(.home) .mac-card,body.perso:not(.home) .bloc{background-color:#fffaee;border-color:#d9c184;box-shadow:0 8px 24px rgba(92,62,16,.13);}
+body.perso:not(.home) .mac-card .card-bar,body.perso:not(.home) .mac-card .card-body{background-color:#fffaee;}
+.perso .filet{background-color:#2a1b12;}
+.perso .modal-win,.perso .modal-body,.perso .modal-titlebar,.perso .modal-nav,.perso .modal-inner.ruled-maroc{background-color:#fffaee;}
