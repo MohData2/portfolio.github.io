@@ -9,8 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="v3.css"/>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
+<button id="top" aria-label="Revenir en haut">↑</button>
 <div class="window">
 <div class="titlebar">
 <div class="mac-dots">
@@ -34,10 +38,12 @@
 </header>
 
 <!-- ══ HERO ══ -->
-<section class="hero reveal" id="hero">
+<section class="hero" id="hero">
+<canvas id="net" aria-hidden="true"></canvas>
 <div class="hero-text">
 <span class="badge">BUT Science des données · 3ᵉ année · Sorbonne Paris Nord</span>
 <h1>Bonjour,<br>je suis <em>Mohammed.</em></h1>
+<p class="typed" aria-label="Futur data analyst dans le sport"></p>
 <p class="hero-sub">Étudiant en 3ème année de BUT Science des données, passionné par les chiffres, le sport et l'analyse de performance. Découvrez mon parcours, mes compétences et mes projets dans ce portfolio.</p>
 <div class="hero-tags">
 <span>Python</span><span>R</span><span>SQL</span>
@@ -46,17 +52,20 @@
 <a href="#stage" class="btn-primary">Voir mon expérience ↓</a>
 </div>
 <div class="hero-visual">
+<span class="chip a">📊 Data analyse</span>
+<span class="chip b">⚽ Éducateur U-16</span>
 <div class="photo-frame"><img src="images/IMG_1415.jpeg" alt="Mohammed"/></div>
 </div>
 </section>
 
+<div class="ticker" aria-hidden="true"><div><span>Python</span><span>R</span><span>SQL</span><span>Excel</span><span>Power Query</span><span>Tableau</span><span>Streamlit</span><span>Shiny</span><span>LaTeX</span><span>GitHub</span><span>Machine Learning</span><span>ACP</span><span>Python</span><span>R</span><span>SQL</span><span>Excel</span><span>Power Query</span><span>Tableau</span><span>Streamlit</span><span>Shiny</span><span>LaTeX</span><span>GitHub</span><span>Machine Learning</span><span>ACP</span></div></div>
 <div class="chiffres">
 <div><strong>44</strong><span>jours de stage en data (UFCV)</span></div>
 <div><strong>4</strong><span>missions menées en stage</span></div>
 <div><strong>8</strong><span>projets universitaires présentés</span></div>
 </div>
 <!-- ══ 05 STAGE ══ -->
-<section class="section reveal" id="stage">
+<section class="section" id="stage">
 <div class="section-inner">
 <div class="section-head">
 <span class="eyebrow">01 — Expérience professionnelle</span>
@@ -91,7 +100,7 @@
 </section>
 
 <!-- ══ 03 PROJETS UNIVERSITAIRES ══ -->
-<section class="section reveal" id="sae">
+<section class="section" id="sae">
 <div class="section-inner">
 <div class="section-head">
 <span class="eyebrow">02 — Projets universitaires</span>
@@ -207,7 +216,7 @@
 </section>
 
 <!-- ══ 02 EXPERTISE ══ -->
-<section class="section reveal" id="competences">
+<section class="section" id="competences">
 <div class="section-inner">
 <div class="section-head">
 <span class="eyebrow">03 — Expertise</span>
@@ -235,7 +244,8 @@
 </section>
 
 <!-- ══ 01 PARCOURS ══ -->
-<section class="section reveal" id="presentation">
+<div class="bascule"><small>Côté perso</small><p>Derrière les données, il y a moi.</p></div>
+<section class="section" id="presentation">
 <div class="section-inner">
 <div class="section-head">
 <span class="eyebrow">04 — Parcours</span>
@@ -297,7 +307,7 @@
 </section>
 
 <!-- ══ 04 PASSEPORT CULTUREL ══ -->
-  <section class="section reveal" id="projets">
+  <section class="section" id="projets">
     <div class="section-inner">
       <div class="section-head">
         <span class="eyebrow">05 — Passeport culturel</span>
@@ -346,7 +356,7 @@
   </section>
 
 <!-- ══ 06 BILAN ══ -->
-<section class="section reveal" id="bilan">
+<section class="section" id="bilan">
 <div class="section-inner">
 <div class="section-head">
 <span class="eyebrow">06 — Bilan et perspectives</span>
@@ -444,6 +454,7 @@ values="0 0 0 0 0.54
 </defs>
 </svg>
 <script src="script.js"></script>
+<script src="v3.js"></script>
 
 </body>
 </html>
