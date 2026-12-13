@@ -107,3 +107,21 @@ body.perso{background:#fff;}
 .perso .modal-nav-info{color:var(--or-texte);}
 .perso .modal-nav-btn{background:#fff;border:1px solid var(--or);color:var(--or-texte);}
 .perso .page-dot{background:#e6d6ae;} .perso .page-dot.active{background:var(--red);}
+/* ══ Accueil : bleu nuit et or ══ */
+body.home{background:radial-gradient(900px 600px at 78% 30%,#3a4a78 0%,transparent 70%),linear-gradient(160deg,#141b33,#232e52);min-height:100vh;}
+.home header,.home footer#contact{background:#141b33;border-color:var(--or);}
+.home header .logo,.home footer#contact .footer-name{color:var(--or);}
+.home header nav a,.home header nav a.btn-nav,.home footer#contact .footer-sub,.home footer#contact .footer-links a{color:#f6efdc;}
+.home header nav a.on{color:#141b33;}
+.home header nav a:not(.on):hover{background:rgba(255,255,255,.12);}
+.home .grande-frise{background-color:#fbf5e6;}
+.home .accueil{color:#fbf5e6;}
+.home .accueil small,.home .accueil h1 em{color:#e8c97a;}
+.home .accueil p{color:#d5d8ea;}
+.home .chemins a{color:#fbf5e6;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,92,.6);border-radius:14px;padding:18px 20px;margin-bottom:12px;}
+.home .chemins{border:0;}
+.home .chemins a:hover{background:rgba(201,168,92,.18);padding-left:30px;}
+.home .chemins span{color:#c4c8de;}
+.home .chemins a::after{color:#e8c97a;}
+.home .chemins a.pro b::before{background:#8ea2e0;}
+.home .arche{box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 60px rgba(201,168,92,.22);}
