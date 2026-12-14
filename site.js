@@ -41,3 +41,45 @@
 
   addEventListener("pageshow", () => voile.classList.remove("on"));
 })();
+
+/* barre d'avancement, compteurs et agrandissement des photos */
+(() => {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bar = document.body.appendChild(document.createElement("div"));
+  bar.id = "avance";
+  const maj = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  addEventListener("scroll", maj, { passive: true }); maj();
+
+  if (!calm && "IntersectionObserver" in window) {
+    const co = new IntersectionObserver(list => list.forEach(e => {
+      if (!e.isIntersecting) return;
+      co.unobserve(e.target);
+      const fin = +e.target.textContent, t0 = performance.now();
+      const pas = t => {
+        const k = Math.max(0, Math.min((t - t0) / 1300, 1));
+        e.target.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(pas);
+      };
+      requestAnimationFrame(pas);
+    }), { threshold: .6 });
+    document.querySelectorAll(".chiffres strong").forEach(el => co.observe(el));
+  }
+
+  const photos = document.querySelectorAll(".galerie img");
+  if (photos.length) {
+    const loupe = document.body.appendChild(document.createElement("button"));
+    loupe.id = "loupe"; loupe.hidden = true; loupe.setAttribute("aria-label", "Fermer la photo");
+    const grand = loupe.appendChild(document.createElement("img"));
+    loupe.onclick = () => loupe.hidden = true;
+    addEventListener("keydown", e => { if (e.key === "Escape") loupe.hidden = true; });
+    photos.forEach(p => {
+      p.tabIndex = 0;
+      const ouvrir = () => { grand.src = p.src; grand.alt = p.alt; loupe.hidden = false; loupe.focus(); };
+      p.onclick = ouvrir;
+      p.onkeydown = e => { if (e.key === "Enter") ouvrir(); };
+    });
+  }
+})();
