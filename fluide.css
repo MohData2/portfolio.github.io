@@ -1,0 +1,76 @@
+/* ══ Fluidité : on n'anime que ce que le navigateur fait sans saccade ══ */
+@view-transition{navigation:auto;}
+::view-transition-old(root){animation:sort .25s ease both;}
+::view-transition-new(root){animation:entre .45s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes sort{to{opacity:0;transform:translateY(-14px)}}
+@keyframes entre{from{opacity:0;transform:translateY(20px)}}
+html{scroll-behavior:smooth;scroll-padding-top:74px;}
+
+/* frise : glissement par transform */
+.grande-frise,.home .grande-frise{--pas:39.69px;background-image:none;animation:none;overflow:hidden;}
+.grande-frise::before{content:"";position:absolute;top:0;bottom:0;left:0;width:calc(100% + var(--pas) * 10);background:url(images/frise.png) left center/var(--pas) 68px repeat-x;animation:defile 40s linear infinite;will-change:transform;}
+@keyframes defile{to{transform:translateX(calc(var(--pas) * -10))}}
+
+/* porte et boutons : effets allégés */
+.porte{filter:none;}
+.porte .cadre{filter:none;}
+.porte .dedans{box-shadow:none;}
+.battant{will-change:transform;}
+.appel{animation:none;position:relative;}
+.appel::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #e8c97a;animation:onde 2s ease-out infinite;pointer-events:none;}
+@keyframes onde{from{opacity:.8}to{opacity:0;transform:scale(1.1,1.45)}}
+.seuil h1 em{animation-iteration-count:2;}
+.mac-dot,.modal-dot{animation:none !important;}
+.modal-overlay{backdrop-filter:blur(4px);transition:opacity .35s ease;}
+.modal-win{transition:transform .45s cubic-bezier(.2,.9,.25,1.1),opacity .35s ease;}
+.mac-card::after{left:0;width:45%;transform:translateX(-160%) skewX(-20deg);}
+.mac-card:hover::after{left:0;transform:translateX(330%) skewX(-20deg);transition:transform .9s ease;}
+
+/* boutons interactifs */
+.bouton,.filter-btn,.outil-btn,#haut,.sommaire a{position:relative;overflow:hidden;cursor:pointer;}
+.bouton.appel{overflow:visible;}
+.bouton{transition:translate .25s ease-out,transform .2s,box-shadow .25s;}
+.bouton:active,.filter-btn:active,.outil-btn:active,#haut:active{transform:scale(.95);}
+.rond{position:absolute;border-radius:50%;background:currentColor;opacity:.25;pointer-events:none;transform:scale(0);animation:rond .6s ease-out forwards;}
+@keyframes rond{to{transform:scale(1);opacity:0}}
+
+/* menu : pastille qui glisse */
+header nav{position:relative;}
+header nav a{position:relative;z-index:1;}
+#glisseur{position:absolute;left:0;top:0;border-radius:99px;background:rgba(201,168,92,.28);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s,height .35s,opacity .25s;}
+header nav a:hover,.perso:not(.home) header nav a:hover,.home header nav a:not(.on):hover{background:transparent;}
+
+/* filtres : pastille qui glisse */
+.filter-row,.filtres{position:relative;}
+#pastille{position:absolute;left:0;top:0;border-radius:99px;background:#1a2240;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),width .4s,height .4s;}
+.filtres .filter-btn{z-index:1;transition:color .3s;}
+.filtres .filter-btn.active{background:transparent !important;color:#fff !important;border-color:transparent !important;}
+
+/* compétences : ouverture en douceur */
+:root{interpolate-size:allow-keywords;}
+details.skill-block::details-content{block-size:0;overflow:hidden;transition:block-size .4s ease,content-visibility .4s allow-discrete;}
+details.skill-block[open]::details-content{block-size:auto;}
+details.skill-block summary::after{content:"+" !important;transition:transform .35s;}
+details.skill-block[open] summary::after{transform:rotate(45deg);}
+.outil-btn{font:600 .85rem var(--sans,inherit);padding:9px 20px;border-radius:99px;border:1px solid var(--or);background:#fff;color:#1a2240;margin:0 0 18px;transition:background .25s,transform .15s;}
+.outil-btn:hover{background:#fbf1d6;}
+
+/* repères de section et retour en haut */
+#reperes{position:fixed;right:16px;top:50%;translate:0 -50%;z-index:300;display:flex;flex-direction:column;gap:12px;}
+#reperes a{width:12px;height:12px;border-radius:50%;border:2px solid var(--or);background:#141b33;transition:transform .25s,background .25s;position:relative;}
+#reperes a.on{background:var(--or);transform:scale(1.35);}
+#reperes a span{position:absolute;right:22px;top:50%;translate:6px -50%;white-space:nowrap;font-size:.75rem;background:#141b33;color:#f6efdc;padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:.25s;}
+#reperes a:hover span,#reperes a:focus-visible span{opacity:1;translate:0 -50%;}
+#haut{position:fixed;right:18px;bottom:18px;z-index:320;width:48px;height:48px;border-radius:50%;border:2px solid var(--or);background:#141b33;color:#e8c97a;font-size:1.2rem;opacity:0;visibility:hidden;translate:0 16px;transition:opacity .3s,translate .3s,visibility .3s,transform .15s;}
+#haut.vu{opacity:1;visibility:visible;translate:0 0;}
+
+/* sommaire des pages détaillées */
+.sommaire{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;}
+.sommaire a{font-size:.82rem;padding:8px 14px;border-radius:99px;border:1px solid var(--or);background:#fff;color:#1a2240;text-decoration:none;transition:background .25s,transform .2s;}
+.sommaire a:hover{background:#e8c97a;transform:translateY(-2px);}
+
+@media(max-width:900px){#reperes{display:none;}}
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none;}
+  html{scroll-behavior:auto;} .grande-frise::before,.appel::after,.rond{animation:none !important;}
+}

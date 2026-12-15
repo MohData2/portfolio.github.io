@@ -18,7 +18,7 @@
   const voile = document.getElementById("voile");
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href$=".html"]');
-    if (!a || a.matches('.porte,.appel') || calm || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+    if (!a || a.matches('.porte,.appel') || calm || "PageRevealEvent" in window || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
     e.preventDefault();
     const href = a.getAttribute("href");
     voile.style.background = /index|stage|insee/.test(href) ? "#1a2240" : "#f4ead2";
