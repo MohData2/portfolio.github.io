@@ -1,0 +1,70 @@
+/* ══ Décors, fonds et transitions entre sections ══ */
+.section,.tete,.seuil{position:relative;isolation:isolate;}
+.section>.section-inner,.tete>*:not(.decor),.seuil>*:not(.decor):not(.rayons){position:relative;z-index:2;}
+.decor{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+.decor>*{position:absolute;will-change:transform;}
+
+/* ── Parcours pro : un fond différent par section ── */
+#stage{background-color:#f3f6fd;background-image:linear-gradient(rgba(41,51,88,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(41,51,88,.055) 1px,transparent 1px);background-size:44px 44px;}
+#sae{background-color:#fbf7ea;background-image:radial-gradient(rgba(166,124,46,.22) 1.4px,transparent 1.6px);background-size:26px 26px;}
+#competences{background:radial-gradient(700px 400px at 85% 10%,rgba(201,168,92,.16),transparent 70%),linear-gradient(170deg,#141b33,#222e55);color:#f6efdc;}
+#competences .section-head h2,#competences .skills-hint{color:#f6efdc;}
+#competences .eyebrow{color:#e8c97a;background:rgba(255,255,255,.05);}
+#competences .outil-btn{background:rgba(255,255,255,.08);color:#f6efdc;}
+#competences .outil-btn:hover{background:rgba(232,201,122,.25);}
+#competences details.skill-block{background:rgba(255,255,255,.07);border-color:rgba(232,201,122,.3);border-left-color:var(--or);}
+#competences details.skill-block h3,#competences details.skill-block summary{color:#f6efdc;}
+#competences details.skill-block p{color:#d5d8ea;}
+#competences details.skill-block[open]{background:rgba(232,201,122,.14);}
+
+.decor .blob{width:520px;height:520px;border-radius:50%;filter:blur(70px);opacity:.5;}
+.decor .blob.or{background:radial-gradient(circle,#f0d993,transparent 70%);}
+.decor .blob.bleu{background:radial-gradient(circle,#8ea2e0,transparent 70%);}
+.decor .blob.vert{background:radial-gradient(circle,rgba(46,160,90,.55),transparent 70%);}
+.decor .blob.rouge{background:radial-gradient(circle,rgba(192,57,43,.45),transparent 70%);}
+.decor svg{width:100%;height:100%;overflow:visible;}
+.decor .forme{opacity:.5;}
+.decor .tourne{animation:tourne 60s linear infinite;}
+.decor .vole{animation:vole 14s ease-in-out infinite alternate;}
+@keyframes tourne{to{rotate:360deg}}
+@keyframes vole{to{translate:0 -34px;rotate:14deg}}
+
+/* vagues entre les sections */
+.vague{position:absolute;left:0;right:0;bottom:-1px;height:60px;z-index:3;line-height:0;pointer-events:none;}
+.vague svg{display:block;width:100%;height:100%;}
+.vague path{fill:currentColor;}
+.vague.haut{bottom:auto;top:-1px;transform:scaleY(-1);}
+
+/* ── Accueil : rayons, particules, halo qui suit la souris ── */
+.seuil .rayons{position:absolute;right:max(2vw,calc(50% - 560px));top:50%;width:min(900px,95vw);aspect-ratio:1;translate:0 -50%;z-index:0;pointer-events:none;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(232,201,122,.13) 0 6deg,transparent 6deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 66%);mask-image:radial-gradient(circle,#000 8%,transparent 66%);animation:tourne 120s linear infinite;}
+.seuil::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(420px circle at var(--sx,70%) var(--sy,40%),rgba(232,201,122,.16),transparent 70%);}
+.etincelle{position:absolute;bottom:-12px;width:var(--t);height:var(--t);background:#f0d993;border-radius:50%;opacity:0;box-shadow:0 0 12px 3px rgba(240,217,147,.7);animation:monter var(--d) linear var(--r) infinite;}
+@keyframes monter{10%{opacity:.9}90%{opacity:.6}to{transform:translate(var(--x),-105vh);opacity:0}}
+
+/* ── Titres de page ── */
+body:not(.perso) .tete{overflow:hidden;}
+.tete .decor .forme{opacity:.22;}
+.perso .tete{overflow:hidden;}
+.perso .tete .decor .forme{opacity:.55;}
+
+/* ── Mon univers : décors dorés, vert et rouge ── */
+.perso:not(.home) #presentation,.perso:not(.home) #projets,.perso:not(.home) #bilan{overflow:hidden;}
+.perso:not(.home) #projets{background-image:linear-gradient(180deg,rgba(255,250,238,.75),rgba(255,250,238,.2) 40%,rgba(255,250,238,.75));}
+.ornement{display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 0;position:relative;z-index:2;}
+.ornement::before,.ornement::after{content:"";height:2px;width:min(260px,28vw);background:linear-gradient(90deg,transparent,#c9a85c);}
+.ornement::after{transform:scaleX(-1);}
+.ornement i{width:14px;height:14px;rotate:45deg;background:var(--or);box-shadow:-24px 0 0 -3px #2ea05a,24px 0 0 -3px #c0392b;}
+
+/* ── Révélations plus variées ── */
+.js .section-head.fx{translate:-40px 0;} .js .section-head.fx.in{animation:glisseD .8s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes glisseD{from{opacity:0;translate:-40px 0}to{opacity:1;translate:0 0}}
+.js .mac-card.fx.in,.js details.skill-block.fx.in{animation:zoom .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s);}
+@keyframes zoom{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:none}}
+
+@media(max-width:700px){.decor .blob{width:300px;height:300px}.vague{height:34px}.seuil .rayons{opacity:.6}}
+@media(prefers-reduced-motion:reduce){.decor .tourne,.decor .vole,.rayons,.etincelle{animation:none !important}.etincelle{display:none}}
+
+#competences .outil-btn{display:block;width:fit-content;}
+.ornement i{box-shadow:none;position:relative;}
+.ornement i::before,.ornement i::after{content:"";position:absolute;top:2px;width:10px;height:10px;}
+.ornement i::before{left:-34px;background:#2ea05a;} .ornement i::after{right:-34px;background:#c0392b;}
