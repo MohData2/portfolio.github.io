@@ -21,7 +21,7 @@
     if (!a || a.matches('.porte,.appel') || calm || "PageRevealEvent" in window || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
     e.preventDefault();
     const href = a.getAttribute("href");
-    voile.style.background = /index|stage|insee/.test(href) ? "#1a2240" : "#f4ead2";
+    voile.style.background = /index|stage|insee|histoire/.test(href) ? "#1a2240" : "#f4ead2";
     voile.style.setProperty("--x", (e.clientX || innerWidth / 2) + "px");
     voile.style.setProperty("--y", (e.clientY || innerHeight / 2) + "px");
     voile.classList.add("on");

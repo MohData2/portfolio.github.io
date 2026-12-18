@@ -65,3 +65,8 @@ h1,h2,h3,h4,.chapeau,.section-head h2,.card-more,.eyebrow{hyphens:none;text-wrap
 .cles strong{display:block;margin-bottom:2px;}
 
 @media(max-width:640px){.avap,.deux{grid-template-columns:1fr;} .chapeau{font-size:1.15rem;} .modal-inner p,.bloc p,.etapes li,.cles li{text-align:left;hyphens:auto;}}
+
+/* second bouton de l'accueil : « Lire mon histoire » */
+.bouton.second{background:transparent;color:inherit;border:1.5px solid var(--or);margin-left:10px;box-shadow:none;}
+.bouton.second:hover{background:var(--or);color:#141b33;}
+@media(max-width:560px){.bouton.second{margin:10px 0 0;}}
