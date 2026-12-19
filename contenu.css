@@ -70,3 +70,14 @@ h1,h2,h3,h4,.chapeau,.section-head h2,.card-more,.eyebrow{hyphens:none;text-wrap
 .bouton.second{background:transparent;color:inherit;border:1.5px solid var(--or);margin-left:10px;box-shadow:none;}
 .bouton.second:hover{background:var(--or);color:#141b33;}
 @media(max-width:560px){.bouton.second{margin:10px 0 0;}}
+
+/* ── motif géométrique réactif + titres « code » ── */
+[data-motif]{position:relative;isolation:isolate;}
+[data-motif]>.motif-cv{position:absolute !important;left:0 !important;top:0 !important;z-index:-1 !important;pointer-events:none !important;max-width:none;-webkit-mask-image:radial-gradient(ellipse 95% 90% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 95% 90% at 50% 50%,#000 55%,transparent 100%);}
+.decode{font-family:var(--mono);}
+.curseur{display:inline-block;margin-left:2px;color:var(--or);animation:clig .7s steps(1) infinite;font-weight:400;}
+@keyframes clig{50%{opacity:0;}}
+.seuil .pro .code-tag{display:block;margin:0 0 12px;padding:0;text-align:left;align-self:flex-start;}
+.code-tag{display:inline-block;font:500 .78rem var(--mono);letter-spacing:.06em;color:#e8c97a;margin-bottom:14px;}
+.code-tag::before{content:"> ";opacity:.6;}
+@media(prefers-reduced-motion:reduce){.curseur{animation:none;}}
