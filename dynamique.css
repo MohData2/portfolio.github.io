@@ -1,0 +1,30 @@
+/* Couche dynamique : progression, curseur, spot lumineux, mots qui apparaissent */
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:9999;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b8912f,#e8c97a,#f3dc9c);pointer-events:none}
+#halo{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(232,201,122,.75);border-radius:50%;z-index:9998;pointer-events:none;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s,border-color .25s;mix-blend-mode:normal}
+#halo.vu{opacity:1}
+#halo.lien{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(232,201,122,.14)}
+#halo.clic{width:20px;height:20px;margin:-10px 0 0 -10px;background:rgba(232,201,122,.4)}
+#halo-pt{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#e8c97a;z-index:9998;pointer-events:none;opacity:0;transition:opacity .3s}
+#halo-pt.vu{opacity:1}
+@media (hover:none),(pointer:coarse){#halo,#halo-pt{display:none}}
+
+.mot{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.mot>i{display:inline-block;font-style:inherit;transform:translateY(110%) rotate(4deg);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s;transition-delay:calc(var(--k)*55ms)}
+.mots-ok .mot>i{transform:none;opacity:1}
+
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(232,201,122,.22),transparent 65%);z-index:3}
+.spot:hover::after{opacity:1}
+.tilt{transition:transform .25s ease-out,box-shadow .3s;will-change:transform}
+
+.magn{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+
+header nav a.on-s{color:#e8c97a}
+header nav a{position:relative}
+header nav a:not(.btn-nav)::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:#e8c97a;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+header nav a.on-s::after,header nav a:not(.btn-nav):hover::after{transform:scaleX(1)}
+
+.flotte{will-change:transform}
+.code-tag .curseur{display:inline-block;width:.55ch;background:currentColor;margin-left:2px;animation:clig 1s steps(1) infinite}
+@keyframes clig{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mot>i{transition:none;transform:none;opacity:1}#halo,#halo-pt{display:none}}
