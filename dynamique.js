@@ -144,4 +144,37 @@ sur(function(){
     })();
   },4500);
 });
+
+/* 10. défilement section par section (accueil, ordinateur) : jamais deux sections à moitié */
+sur(function(){
+  if(!document.documentElement.classList.contains("snap")||!FINE||RM)return;
+  var ids=[".seuil","#parcours","#stage","#sae","#competences","footer"];
+  var P=ids.map(function(s){return document.querySelector(s);}).filter(Boolean);
+  var ch=document.querySelector("#parcours .chiffres");
+  var tt=document.querySelector("#parcours>.tete");
+  if(tt)P[1]=tt;
+  var H=58,lock=false;
+  function top(e){return e.getBoundingClientRect().top+scrollY;}
+  function bot(e){return (e===tt&&ch?ch:e).getBoundingClientRect().bottom+scrollY;}
+  function maxY(){return document.documentElement.scrollHeight-innerHeight;}
+  function va(y){lock=true;scrollTo({top:Math.max(0,Math.min(maxY(),y)),behavior:"smooth"});setTimeout(function(){lock=false;},750);}
+  function courant(){var y=scrollY+H+4,c=0;P.forEach(function(e,i){if(top(e)<=y)c=i;});return c;}
+  addEventListener("wheel",function(e){
+    if(e.ctrlKey||document.querySelector(".modal.open,#modal.open,.modal[style*='flex'],.modal-overlay.open"))return;
+    var dy=e.deltaY;if(Math.abs(dy)<4)return;
+    e.preventDefault();if(lock)return;
+    var i=courant(),p=P[i];
+    if(dy>0){
+      var rest=bot(p)-(scrollY+innerHeight);
+      if(rest>2&&rest>dy){scrollBy(0,dy);return;}
+      if(rest>2){va(bot(p)-innerHeight);return;}
+      if(i<P.length-1){var n=P[i+1];va(n===P[P.length-1]?maxY():top(n)-H);}
+    }else{
+      var haut=scrollY+H-top(p);
+      if(haut>2&&haut>-dy+2){scrollBy(0,dy);return;}
+      if(haut>2){va(i?top(p)-H:0);return;}
+      if(i>0){var q=P[i-1],h=bot(q)-top(q);va(h>innerHeight-H?bot(q)-innerHeight:(i-1?top(q)-H:0));}
+    }
+  },{passive:false});
+});
 })();
