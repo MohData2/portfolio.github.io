@@ -9,10 +9,10 @@
 /* formes : grands losanges et cercles dorés en contour */
 #stage.section::before,#sae.section::before,.section.detail::before{content:"";position:absolute;z-index:0;pointer-events:none;width:560px;height:560px;right:-190px;top:40px;opacity:.5;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23e8c97a'%3E%3Crect x='70' y='70' width='260' height='260' transform='rotate(45 200 200)' stroke-width='1.6'/%3E%3Crect x='115' y='115' width='170' height='170' transform='rotate(45 200 200)' stroke-width='1.2' opacity='.7'/%3E%3Crect x='155' y='155' width='90' height='90' transform='rotate(45 200 200)' stroke-width='1' opacity='.5'/%3E%3Ccircle cx='200' cy='200' r='195' stroke-width='1' stroke-dasharray='3 9'/%3E%3C/svg%3E") center/contain no-repeat;
- animation:tourne 70s linear infinite}
+ }
 #stage.section::after,#sae.section::after,.section.detail::after{content:"";position:absolute;z-index:0;pointer-events:none;width:380px;height:380px;left:-130px;bottom:-60px;opacity:.4;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke='%23e8c97a'%3E%3Ccircle cx='150' cy='150' r='140' stroke-width='1.4'/%3E%3Ccircle cx='150' cy='150' r='100' stroke-width='1.1' stroke-dasharray='2 8'/%3E%3Ccircle cx='150' cy='150' r='58' stroke-width='1'/%3E%3Cpath d='M150 10V290M10 150H290' stroke-width='.8' opacity='.6'/%3E%3C/svg%3E") center/contain no-repeat;
- animation:tourne 110s linear infinite reverse}
+ }
 #sae.section::before{right:auto;left:-210px;top:260px}
 #sae.section::after{left:auto;right:-120px;bottom:120px}
 @keyframes tourne{to{transform:rotate(360deg)}}
@@ -25,10 +25,13 @@
 #sae .filter-btn:hover{color:#0a0f26;background:#e8c97a}
 #sae .filter-btn.active,#sae .filter-btn.active:hover{background:#e8c97a !important;color:#0a0f26 !important;border-color:#e8c97a !important}
 #sae .mac-card,#stage .mac-card{box-shadow:0 18px 40px rgba(0,0,0,.35)}
-#stage .stage-big-card{background:rgba(255,255,255,.06) !important;backdrop-filter:blur(6px);border:1px solid rgba(232,201,122,.35)}
+#stage .stage-big-card{background:rgba(255,255,255,.06) !important;border:1px solid rgba(232,201,122,.35)}
 @media (max-width:760px){#stage.section::before,#sae.section::before,.section.detail::before{width:340px;height:340px;right:-170px}#stage.section::after,#sae.section::after,.section.detail::after{width:240px;height:240px}}
 @media (prefers-reduced-motion:reduce){.section::before,.section::after{animation:none !important}}
 
 /* Défilement par sections sur l'accueil (piloté par dynamique.js) */
 html.snap #stage.section,html.snap #competences.section{min-height:calc(100vh - 58px);display:flex;flex-direction:column;justify-content:center}
 html.snap #sae.section{min-height:calc(100vh - 58px)}
+
+html.snap{scroll-behavior:auto !important}
+.tilt{will-change:auto}

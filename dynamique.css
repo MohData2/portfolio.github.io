@@ -1,5 +1,4 @@
 /* Couche dynamique : progression, curseur, spot lumineux, mots qui apparaissent */
-#prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:9999;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b8912f,#e8c97a,#f3dc9c);pointer-events:none}
 #halo{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(232,201,122,.75);border-radius:50%;z-index:9998;pointer-events:none;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s,border-color .25s;mix-blend-mode:normal}
 #halo.vu{opacity:1}
 #halo.lien{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(232,201,122,.14)}
@@ -24,7 +23,6 @@ header nav a{position:relative}
 header nav a:not(.btn-nav)::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:#e8c97a;transform:scaleX(0);transform-origin:left;transition:transform .35s}
 header nav a.on-s::after,header nav a:not(.btn-nav):hover::after{transform:scaleX(1)}
 
-.flotte{will-change:transform}
 .code-tag .curseur{display:inline-block;width:.55ch;background:currentColor;margin-left:2px;animation:clig 1s steps(1) infinite}
 @keyframes clig{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.mot>i{transition:none;transform:none;opacity:1}#halo,#halo-pt{display:none}}

@@ -6,14 +6,6 @@ var $=function(s,r){return Array.prototype.slice.call((r||document).querySelecto
 var histoire=/histoire/.test(location.pathname);
 function sur(f){try{f();}catch(e){}}
 
-/* 1. barre de progression */
-sur(function(){
-  var b=document.createElement("div");b.id="prog";document.body.appendChild(b);
-  var t=false;
-  function m(){t=false;var h=document.documentElement.scrollHeight-innerHeight;b.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")";}
-  addEventListener("scroll",function(){if(!t){t=true;requestAnimationFrame(m);}},{passive:true});m();
-});
-
 /* 2. halo qui suit la souris */
 sur(function(){
   if(!FINE||RM)return;
@@ -27,7 +19,8 @@ sur(function(){
   document.addEventListener("mouseleave",function(){on=false;h.classList.remove("vu");p.classList.remove("vu");});
   addEventListener("pointerdown",function(){h.classList.add("clic");});
   addEventListener("pointerup",function(){h.classList.remove("clic");});
-  (function boucle(){hx+=(x-hx)*.18;hy+=(y-hy)*.18;h.style.transform="translate("+hx+"px,"+hy+"px)";requestAnimationFrame(boucle);})();
+  var r=0;(function boucle(){hx+=(x-hx)*.2;hy+=(y-hy)*.2;h.style.transform="translate("+hx+"px,"+hy+"px)";r=(Math.abs(x-hx)+Math.abs(y-hy)>.5)?requestAnimationFrame(boucle):0;})();
+  addEventListener("pointermove",function(){if(!r)r=requestAnimationFrame(function b(){hx+=(x-hx)*.2;hy+=(y-hy)*.2;h.style.transform="translate("+hx+"px,"+hy+"px)";r=(Math.abs(x-hx)+Math.abs(y-hy)>.5)?requestAnimationFrame(b):0;});},{passive:true});
 });
 
 /* 3. boutons magnétiques */
@@ -110,11 +103,6 @@ sur(function(){
       ph.forEach(function(el,i){el.style.translate=(-dx*(8+i*4))+"px "+(-dy*(6+i*3))+"px";});});
     hero.addEventListener("pointerleave",function(){ph.forEach(function(el){el.style.translate="";});});
   }
-  var fl=$(".decor,.grande-frise");fl.forEach(function(e){e.classList.add("flotte");});
-  var t=false;
-  function m(){t=false;fl.forEach(function(e){var r=e.getBoundingClientRect();
-    if(r.bottom<-200||r.top>innerHeight+200)return;e.style.translate="0 "+(r.top*-.06).toFixed(1)+"px";});}
-  addEventListener("scroll",function(){if(!t){t=true;requestAnimationFrame(m);}},{passive:true});m();
 });
 
 /* 8. lien du menu actif selon la section visible */
@@ -162,16 +150,18 @@ sur(function(){
   addEventListener("wheel",function(e){
     if(e.ctrlKey||document.querySelector(".modal.open,#modal.open,.modal[style*='flex'],.modal-overlay.open"))return;
     var dy=e.deltaY;if(Math.abs(dy)<4)return;
-    e.preventDefault();if(lock)return;
+    if(lock){e.preventDefault();return;}
     var i=courant(),p=P[i];
     if(dy>0){
       var rest=bot(p)-(scrollY+innerHeight);
-      if(rest>2&&rest>dy){scrollBy(0,dy);return;}
+      if(rest>2&&rest>dy+60){return;}
+      e.preventDefault();
       if(rest>2){va(bot(p)-innerHeight);return;}
       if(i<P.length-1){var n=P[i+1];va(n===P[P.length-1]?maxY():top(n)-H);}
     }else{
       var haut=scrollY+H-top(p);
-      if(haut>2&&haut>-dy+2){scrollBy(0,dy);return;}
+      if(haut>2&&haut>-dy+60){return;}
+      e.preventDefault();
       if(haut>2){va(i?top(p)-H:0);return;}
       if(i>0){var q=P[i-1],h=bot(q)-top(q);va(h>innerHeight-H?bot(q)-innerHeight:(i-1?top(q)-H:0));}
     }

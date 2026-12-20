@@ -21,12 +21,12 @@
 
     const taille = () => {
       const r = host.getBoundingClientRect();
-      W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; dpr = Math.min(1.5, devicePixelRatio || 1);
       cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
       cell = W < 600 ? 36 : 46;
       cols = Math.ceil(W / cell) + 1; rows = Math.ceil(H / cell) + 1;
       vals = new Float32Array(cols * rows);
-      dessiner();
+      base = null; dessiner(true);
     };
 
     const forme = (x, y, s, rot, col, a) => {
@@ -40,14 +40,29 @@
       ctx.restore();
     };
 
-    const dessiner = () => {
+    let base = null;
+    const cellule = (i, j) => {
+      const v = vals[j * cols + i], x = i * cell + cell / 2, y = j * cell + cell / 2;
+      let col = T.base;
+      if (T.fond && v > .25) col = mix(T.base, (i + j) % 2 ? VERT : ROUGE, Math.min(1, (v - .25) * 1.4));
+      forme(x, y, cell * (.42 + v * .5), v * Math.PI / 2, col, T.a0 + v * (T.a1 - T.a0));
+    };
+    const dessiner = (tout) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
+      if (tout || !base) {
+        /* motif au repos, dessiné une seule fois puis recopié */
+        ctx.clearRect(0, 0, W, H);
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) cellule(i, j);
+        base = document.createElement("canvas"); base.width = cv.width; base.height = cv.height;
+        base.getContext("2d").drawImage(cv, 0, 0);
+        return;
+      }
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(base, 0, 0); ctx.restore();
       for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-        const v = vals[j * cols + i], x = i * cell + cell / 2, y = j * cell + cell / 2;
-        let col = T.base;
-        if (T.fond && v > .25) col = mix(T.base, (i + j) % 2 ? VERT : ROUGE, Math.min(1, (v - .25) * 1.4));
-        forme(x, y, cell * (.42 + v * .5), v * Math.PI / 2, col, T.a0 + v * (T.a1 - T.a0));
+        if (vals[j * cols + i] < .004) continue;
+        const x = i * cell, y = j * cell;
+        ctx.clearRect(x - 4, y - 4, cell + 8, cell + 8);
+        cellule(i, j);
       }
     };
 
@@ -80,7 +95,7 @@
         setTimeout(vague, 600);
       }
     }
-    if ("IntersectionObserver" in window) new IntersectionObserver(l => { vu = l[0].isIntersecting; if (vu) { taille(); } }).observe(host);
+    if ("IntersectionObserver" in window) new IntersectionObserver(l => { vu = l[0].isIntersecting; if (vu && !base) taille(); }).observe(host);
     if ("ResizeObserver" in window) new ResizeObserver(() => { if (host.offsetWidth) taille(); }).observe(host);
     taille();
   };
