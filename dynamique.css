@@ -26,3 +26,4 @@ header nav a.on-s::after,header nav a:not(.btn-nav):hover::after{transform:scale
 .code-tag .curseur{display:inline-block;width:.55ch;background:currentColor;margin-left:2px;animation:clig 1s steps(1) infinite}
 @keyframes clig{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.mot>i{transition:none;transform:none;opacity:1}#halo,#halo-pt{display:none}}
+.footer-links{flex-wrap:wrap;row-gap:8px}
