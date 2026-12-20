@@ -1,10 +1,16 @@
 /* Page anime : cinq panneaux qui s'ouvrent, chacun avec sa propre animation */
-.anime-page main{background:linear-gradient(180deg,#0a0f26,#070a1a)}
+body.perso .section.anime-bloc{display:block !important;background:#070a1a linear-gradient(180deg,#0a0f26,#070a1a) !important;background-image:linear-gradient(180deg,#0a0f26,#070a1a) !important;color:#f4eedb;padding:70px 0 20px !important;position:relative}
+.anime-bloc .section-head h2{color:#f7f1de}.anime-bloc .eyebrow{color:#e8c97a}
+.pan .perso-img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:top center;z-index:-1;opacity:.7;filter:saturate(1.1) contrast(1.05);transform:translate(var(--px,0),var(--py,0)) scale(1.04);transition:transform .25s ease-out,opacity .6s;animation:derive 14s ease-in-out infinite alternate}
+.pan:not(.on) .perso-img{opacity:.35;animation-play-state:paused}
+.pan .perso-img[hidden]{display:none}
+.pan canvas{mix-blend-mode:screen}
+@keyframes derive{from{scale:1}to{scale:1.07}}
 .panneaux,.pan{max-width:100%}
 .anime-intro{max-width:760px;margin:0 auto;padding:30px 24px 6px;text-align:center;color:#d9d3bd}
 .anime-intro p{text-align:center !important;margin:0 auto}
 .anime-intro .note{font:.78rem/1.6 'DM Mono',ui-monospace,monospace;color:#9a9378;margin-top:14px}
-.panneaux{display:flex;gap:10px;height:min(640px,calc(100vh - 150px));min-height:520px;max-width:1240px;margin:26px auto 60px;padding:0 20px}
+.panneaux{width:100%;box-sizing:border-box;display:flex;gap:10px;height:min(640px,calc(100vh - 150px));min-height:520px;max-width:1240px;margin:26px auto 60px;padding:0 20px}
 .pan{position:relative;flex:1;min-width:0;border:1px solid rgba(232,201,122,.35);border-radius:4px;overflow:hidden;cursor:pointer;background:var(--bg);color:#f4eedb;text-align:left;font:inherit;padding:0;transition:flex .6s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .4s;isolation:isolate}
 .pan.on{flex:4.2;border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 24px 60px -20px var(--c)}
 .pan canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
@@ -39,3 +45,12 @@
  .pan .ouvert{padding:20px 20px 22px}
 }
 @media (prefers-reduced-motion:reduce){.pan,.pan .ouvert{transition:none}}
+
+body.perso .anime-bloc .eyebrow{color:#e8c97a !important;border-color:rgba(232,201,122,.5)}
+body.perso .anime-bloc .section-head h2{color:#f7f1de !important}
+body.perso .anime-bloc .anime-intro,body.perso .anime-bloc .anime-intro p,body.perso .anime-bloc .apprend,body.perso .anime-bloc .apprend p{color:#d9d3bd !important}
+body.perso .anime-bloc .anime-intro .note{color:#9a9378 !important}
+body.perso .anime-bloc .apprend h2{color:#e8c97a !important}
+body.perso .anime-bloc .pan h2{color:#fff !important}
+body.perso .anime-bloc .pan{color:#f4eedb}
+body.perso .anime-bloc .section-head h2,body.perso .anime-bloc .eyebrow{text-shadow:none !important}

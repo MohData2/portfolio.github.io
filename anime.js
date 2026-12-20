@@ -48,6 +48,12 @@ function Scene(pan,type){
   size();T.init();c.fillStyle=T.bg;c.fillRect(0,0,W,H);for(var i=0;i<(RM?40:20);i++){if(RM||i<12)T.draw();}
   this.t=T;
 }
+/* images optionnelles : images/anime/<nom>.jpg|png|webp ; si absentes, seul le symbole animé s'affiche */
+pans.forEach(function(p){
+  var im=p.querySelector(".perso-img"),base=p.dataset.img,ex=["jpg","png","webp","jpeg"],i=0;if(!im||!base)return;
+  (function essai(){if(i>=ex.length)return;var u=base+"."+ex[i++],t=new Image();t.onload=function(){im.src=u;im.hidden=false;};t.onerror=essai;t.src=u;})();
+  p.addEventListener("pointermove",function(e){var r=p.getBoundingClientRect();im.style.setProperty("--px",((e.clientX-r.left)/r.width-.5)*-18+"px");im.style.setProperty("--py",((e.clientY-r.top)/r.height-.5)*-12+"px");},{passive:true});
+});
 var sc=pans.map(function(p){return new Scene(p,p.dataset.scene);});
 function ouvre(i){pans.forEach(function(p,k){var on=k===i;p.classList.toggle("on",on);p.setAttribute("aria-expanded",on);on?sc[k].start():sc[k].stop();});}
 var lx=-1,ly=-1,tm=0;
