@@ -1,0 +1,35 @@
+/* Finitions : accessibilité, menu mobile, lecture et impression (aucun changement de couleur du site) */
+.evite{position:fixed;left:12px;top:-60px;z-index:10000;background:#e8c97a;color:#0a0f26;padding:10px 16px;border-radius:6px;font-weight:600;text-decoration:none;transition:top .2s}
+.evite:focus{top:12px}
+main:focus{outline:none}
+:focus-visible{outline:2px solid #e8c97a;outline-offset:3px;border-radius:3px}
+.perso :focus-visible{outline-color:#b8912f}
+html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+body{-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+img{max-width:100%;height:auto}
+::selection{background:#e8c97a;color:#0a0f26}
+a[target=_blank]:not(.bouton):not(.btn-nav)::after{content:"\2197";font-size:.8em;margin-left:.25em;opacity:.7}
+
+/* bouton menu (mobile) */
+.burger{display:none;width:44px;height:44px;margin-left:auto;border:0;border-radius:10px;background:transparent;cursor:pointer;position:relative;color:inherit}
+.burger span,.burger::before,.burger::after{content:"";position:absolute;left:11px;right:11px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s,opacity .2s,top .3s}
+.burger::before{top:15px}.burger span{top:21px}.burger::after{top:27px}
+.burger[aria-expanded=true]::before{top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true]::after{top:21px;transform:rotate(-45deg)}
+.burger[aria-expanded=true] span{opacity:0}
+@media (max-width:760px){
+  header{flex-wrap:nowrap !important;align-items:center}
+  .burger{display:block;color:#f7f1de}
+  .perso .burger{color:#1a1a2e}
+  header nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;padding:10px 16px 16px;background:#0b1233;border-bottom:1px solid rgba(232,201,122,.5);box-shadow:0 18px 30px rgba(0,0,0,.35);max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .35s ease,opacity .25s,visibility .25s;padding-top:0;padding-bottom:0}
+  .perso header nav{background:#fbf3dc}
+  header nav.ouvert{max-height:420px;opacity:1;visibility:visible;padding-top:10px;padding-bottom:16px}
+  header nav a{padding:13px 14px !important;font-size:1rem !important;border-radius:8px !important;text-align:left}
+}
+@media print{
+  header,.burger,#halo,#halo-pt,#prog,.evite,.decor,canvas,.motif-cv,footer .footer-links{display:none !important}
+  body{background:#fff !important;color:#000 !important}
+  *{animation:none !important;transition:none !important}
+  a{color:#000;text-decoration:underline}
+}
+html body header nav a.btn-nav{font-size:1rem !important}@media (min-width:761px){html body header nav a.btn-nav{font-size:.85rem !important}}
