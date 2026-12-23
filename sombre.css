@@ -1,0 +1,83 @@
+/* Mode sombre : suit le réglage de l'appareil. Or, vert et rouge conservés, surfaces claires passées en sombre. */
+@media (prefers-color-scheme: dark){
+:root{color-scheme:dark;--ink:#f3ead2;--ink-m:#d9d0b6;--ink-mu:#a89f86;--paper:#0d1129;--cream:#171c3a;--border:rgba(232,201,122,.28);--or-texte:#e8c97a}
+html body{background:#0b1030;color:#ece6d2}
+body.perso{background:#14100a !important;color:#f3ead2}
+img{filter:brightness(.92) contrast(1.03)}
+.logo-img,.pan img,.perso-img{filter:none}
+
+/* en-tête et pied de page des pages personnelles */
+.perso header,.perso footer,.perso footer#contact{background:#100c07 !important;border-color:rgba(232,201,122,.55) !important}
+.perso header nav a{color:#f3ead2 !important}
+.perso header nav a:hover{background:rgba(232,201,122,.14) !important}
+.perso header nav a.on,.perso header nav a.btn-nav{color:#1a1a2e !important}
+.perso header nav a.btn-nav{background:#c9a85c !important}
+.perso .logo{color:#e8c97a !important}
+.perso .burger{color:#f3ead2}
+.perso footer *,.perso footer a{color:#d9d0b6 !important}
+@media (max-width:760px){.perso header nav{background:#100c07}}
+
+/* fonds de sections */
+.perso .tete{background:#14100a !important;color:#f3ead2 !important}
+.perso .tete h1,.perso .tete p,.perso .tete small{color:#f3ead2 !important;text-shadow:none !important}
+.perso .tete small{color:#e8c97a !important}
+body.perso .section,body.perso main{background-color:#14100a !important}
+body.perso:not(.home) .tete h1,body.perso:not(.home) .section-head{text-shadow:none !important}
+.perso .section-head h2,.perso h2,.perso h3{color:#f7efd8 !important}
+.perso .eyebrow,.perso .kicker{color:#e8c97a !important}
+.perso p,.perso li{color:#d9d0b6}
+.perso .filet{opacity:.8}
+
+/* cartes et fenêtres */
+html body .mac-card,html body.perso .mac-card,body.perso:not(.home) .mac-card .card-body,body.perso:not(.home) .mac-card .card-bar,.perso .mac-card .card-body{background:#1f1910 !important;border-color:rgba(232,201,122,.38) !important;color:#f3ead2}
+html body .mac-card h3,html body .mac-card .card-title{color:#f7efd8 !important}
+html body .mac-card p,html body .mac-card .card-desc{color:#cfc6ab !important}
+html body .mac-card .card-link,html body .mac-card .lien{color:#e8c97a !important;border-color:#c9a85c !important}
+#sae .mac-card{background:#161d42 !important;border-color:rgba(232,201,122,.35) !important}
+.perso .modal-win,.perso .modal-body,.perso .modal-titlebar,.perso .modal-nav,.perso .modal-inner,.perso .modal-inner.ruled-maroc,.perso .modal-inner.ruled-lines,.perso .modal-maroc-bg,.perso .modal-maroc-geo,.modal-win,.modal-body,.modal-titlebar,.modal-nav,.modal-inner{background:#1b150d !important;background-color:#1b150d !important;color:#f3ead2 !important;border-color:rgba(232,201,122,.4) !important}
+.modal-win *,.modal-inner *{color:inherit}
+.modal-win h1,.modal-win h2,.modal-win h3,.modal-win strong{color:#f7efd8 !important}
+.modal-win a{color:#e8c97a !important}
+.modal-pills span,.pills span{background:rgba(232,201,122,.12) !important;border-color:rgba(232,201,122,.4) !important;color:#e8c97a !important}
+
+/* pages de détail : stage, INSEE, BUST IT WEEK, mentions légales */
+.bloc,.bloc.fx,article.bloc{background:#131a3d !important;border-color:rgba(232,201,122,.3) !important;color:#e9e6f2}
+.bloc h2,.bloc h3,.bloc h4,.bloc strong,.bloc b{color:#f7f1de !important}
+.bloc p,.bloc li,.bloc td,.bloc dd,.bloc span{color:#d6d3e6}
+.bloc a{color:#e8c97a !important}
+.bloc .modal-pills span,.bloc .pills span,.bloc .chips span{background:rgba(232,201,122,.12) !important;border-color:rgba(232,201,122,.4) !important;color:#e8c97a !important}
+.perso .bloc,.perso article.bloc{background:#1f1910 !important}
+.perso .bloc p,.perso .bloc li{color:#d9d0b6}
+
+/* blocs de contenu structurés (contenu.css) */
+.enbref>div,.etapes li,.avap>div,.deux>div,.boucle>div,.plus,.vigi,.cles li{background:rgba(232,201,122,.08) !important;border-color:rgba(232,201,122,.35) !important;color:#ece6d2 !important}
+.avap>div:last-child{background:rgba(46,160,90,.14) !important;border-color:rgba(46,160,90,.5) !important}
+.boucle>div{border-top-color:#c9a85c !important}
+.etapes li *,.avap>div *,.deux>div *,.boucle>div *,.plus *,.vigi *,.cles li *,.enbref *{color:inherit}
+.tl li::before{background:#14100a !important}
+.chapeau{color:#f0e8d0 !important}
+
+/* détails des cartes : numéro, pastilles, lien */
+html body .mac-card .card-num{color:#e8c97a !important;opacity:.85}
+html body .mac-card .card-pills span{background:rgba(232,201,122,.12) !important;border:1px solid rgba(232,201,122,.35) !important;color:#e8c97a !important}
+html body .mac-card .card-more{color:#e8c97a !important;border-color:#c9a85c !important}
+.modal-nav button,.modal-nav .nav-btn,.modal-nav a{background:rgba(232,201,122,.14) !important;color:#e8c97a !important;border:1px solid rgba(232,201,122,.4) !important}
+
+/* accueil : compétences et sections claires */
+#competences,#competences.section{background:#0e1330 !important}
+#competences h2,#competences h3,#competences .eyebrow{color:#f7f1de !important}
+#competences p,#competences li{color:#d6d3e6 !important}
+
+/* page histoire */
+.jeu,.scene{color-scheme:dark}
+.tiroir,.tiroir *{--lien:#e8c97a}
+.tiroir{background:#101637 !important;color:#ece6d2 !important}
+.tiroir h2,.tiroir h3,.tiroir strong{color:#f7f1de !important}
+.tiroir p,.tiroir li{color:#d6d3e6 !important}
+
+/* champs et menus */
+input,textarea,select{background:#171c3a;color:#f3ead2;border-color:rgba(232,201,122,.4)}
+.evite{color:#0a0f26}
+::selection{background:#e8c97a;color:#0a0f26}
+::-webkit-scrollbar{background:#0b1030}::-webkit-scrollbar-thumb{background:#3a4478;border-radius:6px}
+}
